@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pedro Anjinho</title>
+<meta name="description" content="Pedro Anjinho is a multimedia designer and artist working with computational creativity and generative design.">
+<meta property="og:type" content="website"><meta property="og:title" content="Pedro Anjinho"><meta property="og:description" content="Multimedia designer and artist"><meta property="og:image" content="og.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a0a0a"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="preload" href="host-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.className='js'</script>
+<style>
+@font-face{font-family:"Host Grotesk";src:url(host-grotesk.woff2) format("woff2");font-weight:400;font-display:swap}
+:root{color-scheme:light;--x:max(2.6vw,16px);--e:cubic-bezier(.19,1,.22,1)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#0a0a0a;color:#0d0d0d;font:clamp(17px,.62vw + 8.2px,27px)/1.5 "Host Grotesk",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,figure,ul{margin:0;padding:0;list-style:none}h1,h2,h3{font-weight:400;letter-spacing:-.05em;line-height:.92}i{font-style:normal}
+a{color:inherit;text-decoration:none}:focus-visible{outline:2px solid currentColor;outline-offset:5px}img,canvas{display:block;max-width:100%}
+.up span{display:inline-block;overflow:hidden;vertical-align:top;padding:.06em .06em .16em 0;margin:-.06em -.06em -.1em 0}.up i{display:inline-block}
+.js .up i{transform:translateY(125%);transition:transform 1.5s var(--e)}.js .up.in i{transform:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .up i{transform:none!important}}
+</style></head><body>
+
+<style>
+#cur{position:fixed;left:0;top:0;z-index:99;pointer-events:none;opacity:0;color:var(--c,#fff)}#cur.on{opacity:1}#cur i{position:absolute;left:0;top:0;width:2px;height:26px;background:currentColor}#cur.block,#cur.pic{mix-blend-mode:difference;color:#fff}#cur span{position:absolute;left:7px;padding:0 5px;background:var(--b,transparent);top:-14px;font-size:20px;line-height:28px;white-space:nowrap;opacity:0;transition:opacity .4s}#cur span.on{opacity:1}.nocur,.nocur *{cursor:none!important}
+#bar{position:fixed;inset:0 0 auto;z-index:9;display:flex;justify-content:space-between;padding:18px var(--x);color:#fff;mix-blend-mode:difference;pointer-events:none}#bar a{pointer-events:auto;padding:4px 0}#bar span{display:flex;gap:26px}
+.l{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .7s var(--e)}.l:hover{background-size:100% 1px}
+#top{position:sticky;top:0;height:100svh;min-height:480px;color:#fff;background:#0a0a0a;overflow:hidden;display:flex;align-items:flex-end;padding:0 var(--x) 22px;touch-action:pan-y}
+#noise{position:absolute;inset:0;width:100%;height:100%}#top h1,#top p{position:relative;pointer-events:none}#top h1{font-size:15.4vw;margin-left:-.05em}#top h1{white-space:nowrap;z-index:1;user-select:none;-webkit-user-select:none}#top h1.free span{overflow:visible}#top h1 b{display:inline-block;font-weight:inherit;will-change:transform}#top p{position:absolute;left:50%;top:22px}
+@media(max-width:700px){#top{flex-direction:column;align-items:flex-start;justify-content:flex-end;padding-bottom:30px}#top h1{font-size:25vw;white-space:normal}#top p{position:relative;left:auto;top:auto;margin-top:8px}}
+</style>
+<div id="bar"><a class="l" href="#top">Pedro Anjinho</a><span><a class="l" href="#work">Work</a><a class="l" href="#about">About</a></span></div>
+<header id="top"><canvas id="noise" aria-hidden="true"></canvas><h1 class="up" aria-label="Pedro Anjinho"><span aria-hidden="true"><i><b>P</b><b>e</b><b>d</b><b>r</b><b>o</b></i></span> <span aria-hidden="true"><i><b>A</b><b>n</b><b>j</b><b>i</b><b>n</b><b>h</b><b>o</b></i></span></h1><p>Multimedia designer and artist</p></header>
+
+<style>
+main{position:relative;z-index:1;background:var(--bg,#fff);color:var(--ink,#0d0d0d);transition:background-color 1.1s var(--e),color 1.1s var(--e)}
+#work{min-height:100svh;padding:max(76px,9svh) var(--x) 40px;display:flex;flex-direction:column;justify-content:center}
+#work a{display:flex;width:max-content;max-width:100%;align-items:baseline;gap:18px;padding:.05em 0;font-size:clamp(28px,min(5.4vw,8.9svh),104px);letter-spacing:-.05em;line-height:1.08;transition:opacity .6s var(--e)}#work a span{transition:transform .9s var(--e)}#work small{font-size:clamp(17px,.62vw + 8.2px,27px);letter-spacing:0;white-space:nowrap}
+@media(hover:hover){#work ul:hover a{opacity:.18}#work ul a:hover{opacity:1}#work a:hover span{transform:translateX(.22em)}}
+#peek{position:fixed;right:var(--x);left:auto;top:0;width:min(20vw,360px);aspect-ratio:4/5;z-index:2;pointer-events:none;overflow:hidden;clip-path:inset(50% 0 50% 0);transition:clip-path .8s var(--e)}#peek.on{clip-path:inset(0)}#peek img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.18);transition:opacity .5s,transform 1.2s var(--e)}#peek img.on{opacity:1;transform:none}
+@media(hover:none),(max-width:700px){#peek{display:none}#work small{display:none}#work a{padding:.16em 0;font-size:9.4vw}}
+</style>
+<main id="main">
+<nav id="work" aria-label="Projects"><ul><li><a href="#between" data-p="img/unstable.jpg"><span>Between</span><small>Concrete poetry</small></a></li><li><a href="#limits" data-p="img/state6.jpg"><span>Limits of Digital Materiality</span><small>Live system</small></a></li><li><a href="#rebus" data-p="img/rebus-a.jpg"><span>Re:bus</span><small>Poems into images</small></a></li><li><a href="#phenotype" data-p="img/gen-c.jpg"><span>Phenotype</span><small>Installation</small></a></li><li><a href="#mima" data-p="img/mima-main.jpg"><span>MIMA 2026</span><small>Visual identity</small></a></li><li><a href="#jazz" data-p="img/jazz-poster-b.jpg"><span>One Type o’ Jazz</span><small>Exhibition</small></a></li><li><a href="#eighty" data-p="img/cover.jpg"><span>Eighty Twenty</span><small>Magazine</small></a></li><li><a href="#experiments" data-p="img/judge.jpg"><span>Computational experiments</span><small>Studies in code</small></a></li></ul></nav><div id="peek" aria-hidden="true"></div>
+
+<style>
+section{padding:clamp(130px,19vw,320px) var(--x) 0}h2{font-size:clamp(48px,11vw,190px)}
+.intro{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));margin:clamp(44px,7vw,120px) 0 clamp(90px,13vw,220px)}.intro p{grid-column:10/span 7}.intro p.meta{grid-column:1/span 7;font-size:max(14px,.88em)}.intro p:last-child{grid-column:18/span 7}
+.r{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));align-items:start;margin-bottom:clamp(100px,16vw,270px)}
+figure{grid-column:var(--a)/span var(--s);margin-top:calc(var(--y)*1vw);will-change:transform}.m{overflow:hidden}.m img{width:100%;height:auto}figcaption{font-size:max(14px,.88em);line-height:1.4;padding-top:12px;max-width:32em}
+.js .m{clip-path:inset(100% 0 0 0);transition:clip-path 1.7s var(--e)}.js .m img{transform:scale(1.22);transition:transform 2.1s var(--e)}.js .in .m{clip-path:inset(0)}.js .in .m img{transform:none}
+.js figcaption{opacity:0;transition:opacity 1.2s .5s}.js .in figcaption{opacity:1}
+h3{font-size:clamp(36px,6vw,100px);margin-bottom:28px}.sub{max-width:33em;margin-bottom:clamp(70px,9vw,150px)}
+.pin{height:420vh;margin:0 calc(-1*var(--x)) clamp(100px,16vw,270px)}.stick{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center}.states{position:relative;width:min(92vw,84svh);aspect-ratio:708/670}.states img{position:absolute;inset:0;width:100%;height:100%}.states img+img{opacity:0}.stick p{font-size:max(14px,.88em);padding:12px 0 0;width:min(92vw,84svh)}
+@media(max-width:700px){.intro{display:block}.intro p+p{margin-top:22px}.intro p.meta{margin-bottom:28px}.r{row-gap:80px;margin-bottom:110px}.r figure{margin-top:0;grid-column:1/span 19}.r figure:nth-child(even){grid-column:7/-1}.r figure:only-child{grid-column:1/-1}h2{font-size:15vw}h3{font-size:11vw}.pin{height:320vh}}
+@media(prefers-reduced-motion:reduce){.js .m{clip-path:none}.js .m img{transform:none}.js figcaption{opacity:1}}
+.scene{height:380vh;margin:0 calc(-1*var(--x))}.stick2{position:sticky;top:0;height:100svh;overflow:hidden;background:#000}.gens{position:absolute;inset:20px 0 74px}.gens img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.gens img+img{opacity:0}
+.say{position:absolute;left:var(--x);right:var(--x);bottom:22px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;color:#f4f4f4}.say .g{position:relative;font-size:clamp(34px,4.6vw,84px);letter-spacing:-.05em;line-height:1;height:1.1em;flex:1;overflow:hidden}.g span{position:absolute;left:0;top:0;white-space:nowrap}.g span+span{transform:translateY(110%)}.say p+p{font-size:max(14px,.88em);line-height:1.4;max-width:19em}
+.dark{padding:clamp(120px,17vw,280px) var(--x) 0}.dark .last{margin-bottom:0;padding-bottom:clamp(110px,16vw,260px)}#eighty{padding-top:clamp(110px,14vw,230px)}
+.js .rc .m{clip-path:inset(0 0 100% 0);transition:clip-path 4.5s cubic-bezier(.3,.1,.2,1)}.js .rc.in .m{clip-path:inset(0)}.js .rc .m img{transform:none}
+.film{margin:0 calc(-1*var(--x)) clamp(100px,16vw,270px)}.film video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#dcdad4}.film figcaption{padding-left:var(--x)}
+@media(max-width:700px){.gens{inset:12svh 10px 34svh}.say{display:block;bottom:12svh}.say p+p{margin-top:10px}.film video{aspect-ratio:4/3}.dark .r:has(.rc){grid-template-columns:repeat(3,minmax(0,1fr));column-gap:12px}.dark .r .rc{grid-column:auto!important}.rc:nth-child(2){margin-top:40px!important}.rc figcaption{width:88vw;margin-left:-30vw}}
+@media(prefers-reduced-motion:reduce){.js .rc .m{clip-path:none}}
+.trio,.four{column-gap:0}.trio{margin-inline:calc(-1*var(--x))}.trio figcaption{padding-left:var(--x)}.trio figure+figure figcaption{padding-left:12px}.four{column-gap:clamp(8px,1vw,16px)}.wide{margin-inline:calc(-1*var(--x))}.wide figcaption{padding-left:var(--x)}
+@media(max-width:700px){.trio .m img{width:100%}.r.trio{row-gap:44px}.r.trio figure,.r.trio figure:nth-child(even){grid-column:1/-1}.r.four{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.r.four figure,.r.four figure:nth-child(even){grid-column:auto}.r.four figure:nth-child(even){margin-top:36px}.trio figure figcaption,.trio figure+figure figcaption{padding-left:var(--x)}}
+</style>
+<section id="between" data-bg="#ffffff" data-ink="#0d0d0d">
+<h2 class="up"><span><i>between</i></span></h2>
+<div class="intro"><p class="meta">2026, in progress<br>Personal project<br>Concept, system, curation<br>Python, JavaScript</p><p>Between is an experimental concrete poetry project exploring the relationship between linguistic meaning and visual form. The system tries to mimic the mind of a concrete poet: it reads the meaning of a word, turns that reading into typographic behaviour, and generates a population of compositions.</p><p>In each generation I choose which compositions survive. I keep one when its shape says something the word alone cannot convey. The project is being developed into an artist book.</p></div>
+<div class="r">
+<figure data-d="-0.07" style="--a:3;--s:8;--y:0"><div class="m"><img src="img/unstable.jpg" alt="The word unstable losing its letters line by line" loading="lazy" width="624" height="807"></div><figcaption>unstable</figcaption></figure>
+<figure data-d="0.09" style="--a:17;--s:6;--y:18"><div class="m"><img src="img/pointless.jpg" alt="The letters of pointless in a circle" loading="lazy" width="480" height="521"></div><figcaption>pointless</figcaption></figure>
+</div>
+<div class="r">
+<figure data-d="-0.04" style="--a:10;--s:14;--y:0"><div class="m"><img src="img/between-gen.jpg" alt="Twenty-four compositions of the word between" loading="lazy" width="960" height="500"></div><figcaption>One generation of “between”. The four black frames mark the compositions chosen for the next one</figcaption></figure>
+</div>
+<div class="r">
+<figure data-d="0.07" style="--a:2;--s:6;--y:0"><div class="m"><img src="img/between.jpg" alt="The word between repeated and broken over nine lines" loading="lazy" width="435" height="780"></div><figcaption>between</figcaption></figure>
+<figure data-d="0.05" style="--a:12;--s:11;--y:22"><div class="m"><img src="img/tower-gen.jpg" alt="Twenty-four compositions of the word tower" loading="lazy" width="960" height="500"></div><figcaption>One generation of “tower”, with one composition chosen</figcaption></figure>
+</div>
+</section>
+
+<section id="limits" data-bg="#0a0a0a" data-ink="#f4f4f4">
+<h2 class="up"><span><i>Limits</i></span> <span><i>of</i></span> <span><i>Digital</i></span> <span><i>Materiality</i></span></h2>
+<div class="intro"><p class="meta">2026<br>Computational Design Lab, MDM FCTUC<br>Research, concept, design, code<br>Python</p><p>Limits of Digital Materiality is a research paper and a live wallpaper system that explore the physical cost of digital artifacts. These artifacts can appear costless, incorruptible and ethereal, yet each of them depends on a machine doing physical work.</p><p>I developed a system that reads live data from my own computer, such as CPU load and RAM use, and translates it into image deformation. As the machine works, the image decays. When it rests, the image heals. The wallpaper works as both a critique and a tool.</p></div>
+<div class="r">
+<figure data-d="-0.07" style="--a:14;--s:10;--y:0"><div class="m"><img src="img/swan-a.jpg" alt="A dancer in white, then the same picture ghosted" loading="lazy" width="598" height="396"><img src="img/swan-b.jpg" alt="" loading="lazy" width="598" height="373"></div><figcaption>The same wallpaper in two states, the second more decayed</figcaption></figure>
+</div>
+<div class="pin"><div class="stick"><div class="states"><img loading="lazy" src="img/state1.jpg" alt="A statue in silhouette, decaying in six steps" width="708" height="670"><img loading="lazy" src="img/state2.jpg" alt="" width="708" height="670"><img loading="lazy" src="img/state3.jpg" alt="" width="708" height="670"><img loading="lazy" src="img/state4.jpg" alt="" width="708" height="670"><img loading="lazy" src="img/state5.jpg" alt="" width="708" height="670"><img loading="lazy" src="img/state6.jpg" alt="" width="708" height="670"></div><p>One image in six states, captured live on my computer</p></div></div>
+<div class="r">
+<figure data-d="0.09" style="--a:2;--s:9;--y:0"><div class="m"><img src="img/dog-a.jpg" alt="A black dog with a red eye, three times" loading="lazy" width="637" height="375"><img src="img/dog-b.jpg" alt="" loading="lazy" width="637" height="375"><img src="img/dog-c.jpg" alt="" loading="lazy" width="637" height="323"></div><figcaption>One image in three states</figcaption></figure>
+<figure data-d="-0.04" style="--a:15;--s:8;--y:34"><div class="m"><img src="img/rider.jpg" alt="A rider on a white horse with ghosted colour edges" loading="lazy" width="569" height="414"></div><figcaption>One state in detail, captured live</figcaption></figure>
+</div>
+<div class="r">
+<figure data-d="0.07" style="--a:6;--s:6;--y:0"><div class="m"><img src="img/faces-a.jpg" alt="A painted head with three faces" loading="lazy" width="449" height="509"></div><figcaption>One image in two states</figcaption></figure>
+<figure data-d="0.05" style="--a:12;--s:6;--y:0"><div class="m"><img src="img/faces-b.jpg" alt="The same painting broken into blocks" loading="lazy" width="449" height="509"></div></figure>
+</div>
+</section>
+
+<section id="rebus" data-bg="#ffffff" data-ink="#0d0d0d">
+<h2 class="up"><span><i>Re:bus</i></span></h2>
+<div class="intro"><p class="meta">Computational creativity system<br>Typography, iconography, colour</p><p>Re:bus is an experimental computational creativity system that translates poetic text into visual compositions where typography, iconography, and color converge into a single narrative. It operates on the premise that reactive typography is often merely obedient rather than creative.</p><p>The project introduces two generative layers: an algorithmic typographic renderer that distorts glyph skeletons based on detected emotional tension, and an associative rebus engine. When direct visual translations are unavailable, the system traverses external semantic networks to generate conceptual metaphors autonomously, positioning the user not as a sole creator, but as a co-author in an evolving generative dialogue.</p></div>
+<div class="r"><figure data-d="-0.06" style="--a:1;--s:24;--y:0"><div class="m"><img loading="lazy" src="img/rebus-logo.jpg" alt="The word Re:bus cut out of a purple to red gradient" width="876" height="221"></div></figure></div>
+<div class="r"><figure data-d="0.08" style="--a:2;--s:14;--y:0"><div class="m"><img loading="lazy" src="img/rebus-a.jpg" alt="White eroded words and icons on a red and teal gradient" width="1011" height="710"></div><figcaption>A composition with red at its centre</figcaption></figure></div>
+<div class="r"><figure data-d="-0.04" style="--a:11;--s:13;--y:0"><div class="m"><img loading="lazy" src="img/rebus-b.jpg" alt="White eroded words and icons on a yellow and purple gradient" width="1011" height="710"></div><figcaption>Words the system can translate become icons</figcaption></figure></div>
+<div class="r"><figure data-d="0.06" style="--a:1;--s:24;--y:0"><div class="m"><img loading="lazy" src="img/rebus-app.jpg" alt="An interface with a poem, a colourful composition and emotion sliders" width="1560" height="801"></div><figcaption>The interface: the poem on the left, the emotions and tension detected in it on the right</figcaption></figure></div>
+<div class="r"><figure data-d="0.05" style="--a:5;--s:14;--y:0"><div class="m"><img loading="lazy" src="img/rebus-c.jpg" alt="White eroded words and icons on a purple, blue and green gradient" width="993" height="697"></div><figcaption>The higher the tension, the more the letters break</figcaption></figure></div>
+</section>
+
+<section id="phenotype" data-bg="#000000" data-ink="#f4f4f4">
+<h2 class="up"><span><i>Phenotype</i></span></h2>
+<div class="intro"><p class="meta">2026<br>Visual Storytelling, MDM FCTUC<br>Concept, design, code<br>Touch panel, screen, thermal printer, Python</p><p>Phenotype is an interactive installation about how design and human visual expression moved from the first gesture to the digital matrix. It replaces the linear timeline with an evolutionary system that visitors shape in real time.</p><p>Each visitor starts from a single image. In every generation they choose up to three images, and these become the parents of the next. Over eight generations the population opens into diversity, then closes again on one shared ending: the pixel.</p></div>
+<div class="scene"><div class="stick2"><div class="gens"><img loading="lazy" src="img/gen-a.jpg" alt="A wall display with four images, two of them chosen" width="1288" height="720"><img loading="lazy" src="img/gen-b.jpg" alt="The same wall with eight images, three of them chosen" width="1042" height="583"><img loading="lazy" src="img/gen-c.jpg" alt="The same wall with twelve abstract images, three of them chosen" width="1288" height="720"></div>
+<div class="say"><p class="g" aria-hidden="true"><span>Generation 2</span><span>Generation 3</span><span>Generation 5</span></p><p>The bright images are the visitor’s choices. They become the parents of the next generation.</p></div></div></div>
+</section>
+<div class="dark" data-bg="#000000" data-ink="#f4f4f4">
+<div class="r"><figure data-d="0.04" style="--a:4;--s:21;--y:0"><div class="m"><img loading="lazy" src="img/room.jpg" alt="A wall display above a touch panel on a pedestal" width="1800" height="1069"></div><figcaption>Render of the installation, with the wall display and the touch panel</figcaption></figure></div>
+<div class="r"><figure data-d="0.05" style="--a:2;--s:11;--y:0"><div class="m"><img loading="lazy" src="img/panel.jpg" alt="A touch panel on a pedestal, three blocks lit" width="860" height="746"></div><figcaption>The touch panel mirrors the wall as blocks</figcaption></figure>
+<figure data-d="-0.06" style="--a:16;--s:7;--y:20"><div class="m"><img loading="lazy" src="img/print.jpg" alt="A receipt coming out of the pedestal" width="920" height="856"></div><figcaption>At the end, the visitor’s route is printed</figcaption></figure></div>
+<div class="r"><figure data-d="0.04" class="rc" style="--a:2;--s:6;--y:0"><div class="m"><img loading="lazy" src="img/receipt-a.png" alt="A long receipt of dithered images, from cave drawings to pictograms" width="447" height="2379"></div></figure>
+<figure data-d="-0.05" class="rc" style="--a:10;--s:6;--y:9"><div class="m"><img loading="lazy" src="img/receipt-b.png" alt="A second receipt with other images" width="446" height="2229"></div><figcaption>Three receipts from three visits. The images are the choices, generation by generation</figcaption></figure>
+<figure data-d="0.08" class="rc" style="--a:18;--s:6;--y:3"><div class="m"><img loading="lazy" src="img/receipt-c.png" alt="A third receipt with other images" width="447" height="2161"></div></figure></div>
+<div class="r last"><figure data-d="0.03" style="--a:9;--s:8;--y:0"><div class="m"><img loading="lazy" src="img/receipt-photo.jpg" alt="A long printed receipt beside a rolled one" width="495" height="734"></div><figcaption>A complete receipt, unrolled and rolled up</figcaption></figure></div>
+</div>
+
+<section id="mima" data-bg="#ffffff" data-ink="#0d0d0d">
+<h2 class="up"><span><i>MIMA</i></span> <span><i>2026</i></span></h2>
+<div class="intro"><p class="meta">2026<br>Mondego International Music Academy, Coimbra<br>Visual identity, social media, poster, website</p><p>MIMA is an international artistic residency in Coimbra for young musicians, conductors and composers, organised by Associação Momentos à Corda. For its second edition, in July 2026, 249 people from 33 countries applied, and the selected group brought together 17 nationalities.</p><p>The identity treats the page like a score. Overlapping shapes meet as instruments do, and one letter reaches down to hold the line below, so that separate words play as one. Each area of the academy takes one colour, and all of them come together in the main image.</p></div>
+<div class="r"><figure data-d="-0.06" style="--a:6;--s:14;--y:0"><div class="m"><img loading="lazy" src="img/mima-main.jpg" alt="The words Mondego International Music Academy in white over overlapping blue, pink and orange shapes" width="1500" height="1500"></div><figcaption>The main image of the 2026 edition</figcaption></figure></div>
+<div class="r trio"><figure data-d="0" style="--a:1;--s:8;--y:0"><div class="m"><img loading="lazy" src="img/mima-orchestra.jpg" alt="The word orchestra on orange" width="1100" height="1100"></div><figcaption>Orchestra</figcaption></figure><figure data-d="0" style="--a:9;--s:8;--y:0"><div class="m"><img loading="lazy" src="img/mima-composition.jpg" alt="The word composition on pink" width="1100" height="1100"></div><figcaption>Composition</figcaption></figure><figure data-d="0" style="--a:17;--s:8;--y:0"><div class="m"><img loading="lazy" src="img/mima-conducting.jpg" alt="The word conducting on blue" width="1100" height="1100"></div><figcaption>Conducting</figcaption></figure></div>
+<div class="r"><figure data-d="0.05" style="--a:3;--s:8;--y:0"><div class="m"><img loading="lazy" src="img/mima-poster.jpg" alt="A hand holding the poster in the street" width="1100" height="1956"></div><figcaption>The printed poster</figcaption></figure>
+<figure data-d="-0.06" style="--a:13;--s:12;--y:22"><div class="m"><img loading="lazy" src="img/mima-web.jpg" alt="A fan of white shapes on light blue with the MIMA logo" width="1856" height="999"></div><figcaption>The website</figcaption></figure></div>
+</section>
+
+<section id="jazz" data-bg="#0b0b0a" data-ink="#f4f4f4">
+<h2 class="up"><span><i>One</i></span> <span><i>Type</i></span> <span><i>o’</i></span> <span><i>Jazz</i></span></h2>
+<div class="intro"><p class="meta">2026<br>Multimedia Design Workshop, MDM FCTUC<br>With João Verde and João Galvão<br>Exhibition design, identity, booklet<br>Blender</p><p>One Type o’ Jazz is a speculative exhibition and spatial design project exploring the formal and conceptual parallels between graphic design and jazz improvisation, centered on the legacy of Neville Brody. It encompassed the complete curatorial framework, exhibition design, and spatial modeling executed entirely in Blender.</p><p>Anchoring the exhibition is an interactive installation that translates Brody’s expressive typographic compositions into generative musical pieces, bridging visual rhythm with sonic improvisation. The identity extends across environmental touchpoints and a printed exhibition booklet that documents the curatorial discourse.</p></div>
+<div class="r wide"><figure data-d="0.08" style="--a:1;--s:24;--y:0"><div class="m"><img loading="lazy" src="img/jazz-rooms.jpg" alt="A dark row of rounded rooms with coloured lights" width="1056" height="279"></div><figcaption>The rooms of the exhibition, seen from above</figcaption></figure></div>
+<div class="r"><figure data-d="-0.04" style="--a:1;--s:14;--y:0"><div class="m"><img loading="lazy" src="img/jazz-table.jpg" alt="Coloured letter blocks on a white glowing table in the dark" width="882" height="495"></div><figcaption>Letter blocks on a lit table</figcaption></figure>
+<figure data-d="0.06" style="--a:16;--s:8;--y:16"><div class="m"><img loading="lazy" src="img/jazz-plan.jpg" alt="A transparent panel with a floor plan over blue, red and pink letters" width="853" height="691"></div><figcaption>The general plan for visitors</figcaption></figure></div>
+<div class="r"><figure data-d="0.05" style="--a:3;--s:8;--y:0"><div class="m"><img loading="lazy" src="img/jazz-poster-a.jpg" alt="A black poster with coloured geometric letters" width="626" height="878"></div><figcaption>Two posters built from the same alphabet</figcaption></figure>
+<figure data-d="-0.06" style="--a:14;--s:8;--y:12"><div class="m"><img loading="lazy" src="img/jazz-poster-b.jpg" alt="A second black poster with other coloured letters" width="626" height="878"></div></figure></div>
+<div class="r four"><figure data-d="0.08" style="--a:1;--s:6;--y:0"><div class="m"><img loading="lazy" src="img/jazz-ticket-a.jpg" alt="A pink ticket with a portrait" width="542" height="884"></div><figcaption>The tickets, front and back</figcaption></figure><figure data-d="-0.04" style="--a:7;--s:6;--y:4"><div class="m"><img loading="lazy" src="img/jazz-ticket-b.jpg" alt="A red ticket with a portrait" width="376" height="614"></div></figure><figure data-d="0.06" style="--a:13;--s:6;--y:1"><div class="m"><img loading="lazy" src="img/jazz-ticket-c.jpg" alt="A green ticket with a portrait" width="376" height="616"></div></figure><figure data-d="0.05" style="--a:19;--s:6;--y:6"><div class="m"><img loading="lazy" src="img/jazz-ticket-d.jpg" alt="The blue back of a ticket" width="376" height="614"></div></figure></div>
+<div class="r"><figure data-d="-0.06" style="--a:2;--s:9;--y:0"><div class="m"><img loading="lazy" src="img/jazz-book.jpg" alt="A black booklet among coloured tickets" width="650" height="866"></div><figcaption>The exhibition booklet</figcaption></figure>
+<figure data-d="0.08" style="--a:13;--s:12;--y:18"><div class="m"><img loading="lazy" src="img/jazz-open.jpg" alt="Two hands holding the booklet open" width="882" height="661"></div><figcaption>Inside the booklet</figcaption></figure></div>
+<div class="r"><figure data-d="-0.04" style="--a:6;--s:14;--y:0"><div class="m"><img loading="lazy" src="img/jazz-print.jpg" alt="Printed posters and tickets spread on a table" width="786" height="589"></div><figcaption>Printed posters and tickets</figcaption></figure></div>
+</section>
+
+<section id="eighty" data-bg="#ffffff" data-ink="#0d0d0d">
+<h2 class="up"><span><i>Eighty</i></span> <span><i>Twenty</i></span></h2>
+<div class="intro"><p class="meta">2025<br>Editorial Lab, MDM FCTUC<br>Group of four. I worked on the spreads, printing and website<br>InDesign, JavaScript</p><p>Eighty Twenty is a magazine exploring sustainable design techniques, conceived for Risograph printing. Its articles cover materials, eco-print, fashion and circularity, and treat every design choice as a choice with an environmental footprint.</p><p>The name refers to the Pareto principle, by which around 20% of activities generate 80% of the impact. The magazine looks for the 20% that makes the difference, and shows how a few strategic choices can transform environmental and social results.</p></div>
+<figure class="film"><video src="img/magazine.mp4" poster="img/magazine.jpg" muted loop playsinline preload="metadata" width="1600" height="900" aria-label="Spreads of the magazine moving past"></video><figcaption>Spreads from the magazine</figcaption></figure>
+<div class="r"><figure data-d="0.05" style="--a:3;--s:7;--y:0"><div class="m"><img loading="lazy" src="img/cover.jpg" alt="Cover of Eighty Twenty" width="518" height="733"></div><figcaption>Cover</figcaption></figure>
+<figure data-d="-0.07" style="--a:16;--s:6;--y:26"><div class="m"><img loading="lazy" src="img/ideas.jpg" alt="Page with a blue figure" width="350" height="486"></div><figcaption>“17 Bold Ideas for a Better Future”, opening page</figcaption></figure></div>
+<div class="r"><figure data-d="0.04" style="--a:7;--s:18;--y:0"><div class="m"><img loading="lazy" src="img/open.jpg" alt="An open spread with a yellow fern and large blue letters" width="946" height="550"></div><figcaption>Open spread, detail</figcaption></figure></div>
+<div class="r"><figure data-d="0.06" style="--a:4;--s:21;--y:0"><div class="m"><img loading="lazy" src="img/eighty-home.jpg" alt="The words Eighty Twenty in colour among blue, pink and yellow mushrooms" width="1856" height="999"></div><figcaption>The magazine’s website, opening page</figcaption></figure></div>
+<div class="r"><figure data-d="0.06" style="--a:3;--s:11;--y:0"><div class="m"><img loading="lazy" src="img/web.jpg" alt="Article page" width="496" height="266"></div><figcaption>The magazine’s website, article page</figcaption></figure></div>
+</section>
+
+<section id="experiments" data-bg="#0a0a0a" data-ink="#f4f4f4">
+<h2 class="up"><span><i>Computational</i></span> <span><i>design</i></span> <span><i>experiments</i></span></h2>
+<div class="intro"><p class="meta">2026<br>Concept, design, code<br>Processing, p5.js</p><p>Three studies in computational design. Each one begins with something familiar, a pixel, an hour or an image, and explores what else it could be made of.</p><p>The first builds images from words found inside them, the second is a clock that translates the hours of a day into moods, and the third decomposes an image into layers of points.</p></div>
+<h3 class="up"><span><i>Reimagining</i></span> <span><i>the</i></span> <span><i>pixel</i></span></h3><p class="sub">The system searches an image for shapes resembling glyphs, until it finds a word written inside it. That word becomes the new pixel, and a quadtree algorithm rebuilds the whole image from its glyphs.</p>
+<div class="r">
+<figure data-d="0.09" style="--a:2;--s:8;--y:0"><div class="m"><img src="img/judge.jpg" alt="A portrait built from coloured letter shapes" loading="lazy" width="480" height="549"><img src="img/judge-word.jpg" alt="" loading="lazy" width="520" height="112"></div><figcaption>An image rebuilt from the word “judge”, with its five glyphs below</figcaption></figure>
+<figure data-d="-0.04" style="--a:15;--s:8;--y:20"><div class="m"><img src="img/waltz.jpg" alt="A dog built from coloured letter shapes" loading="lazy" width="480" height="549"><img src="img/waltz-word.jpg" alt="" loading="lazy" width="520" height="112"></div><figcaption>An image rebuilt from the word “waltz”, with its five glyphs below</figcaption></figure>
+</div>
+<div class="r">
+<figure data-d="0.07" style="--a:7;--s:6;--y:0"><div class="m"><img src="img/glitch-a.jpg" alt="An icon stretched into a cross of glyphs" loading="lazy" width="390" height="376"></div><figcaption>Two glitches found along the way</figcaption></figure>
+<figure data-d="0.05" style="--a:14;--s:6;--y:12"><div class="m"><img src="img/glitch-b.jpg" alt="A face stretched into vertical lines" loading="lazy" width="390" height="376"></div></figure>
+</div>
+<h3 class="up"><span><i>Clock</i></span></h3><p class="sub">A clock that explores how time dilates throughout the day. Each segment is one hour, and its colour translates my mood at that moment.</p>
+<div class="r">
+<figure data-d="-0.07" style="--a:2;--s:5;--y:0"><div class="m"><img src="img/clock-a.jpg" alt="A short tube of colour" loading="lazy" width="446" height="448"></div><figcaption>The day begins</figcaption></figure>
+<figure data-d="0.09" style="--a:9;--s:7;--y:12"><div class="m"><img src="img/clock-b.jpg" alt="A long folded tube of colour" loading="lazy" width="446" height="448"></div><figcaption>The hours accumulate</figcaption></figure>
+<figure data-d="-0.04" style="--a:18;--s:6;--y:30"><div class="m"><img src="img/clock-c.jpg" alt="The same tube, one end fading" loading="lazy" width="446" height="448"></div><figcaption>The first hours fade</figcaption></figure>
+</div>
+<h3 class="up"><span><i>Point</i></span> <span><i>clouds</i></span></h3><p class="sub">A study that decomposes an image, <em>Sisyphus</em> by Franz von Stuck, into layers of points. As the points loosen, the painting begins to dissolve.</p>
+<div class="r">
+<figure data-d="0.07" style="--a:3;--s:7;--y:0"><div class="m"><img src="img/points-a.jpg" alt="A figure pushing a rock, in dense points" loading="lazy" width="463" height="559"></div><figcaption>Dense points, close to paint</figcaption></figure>
+<figure data-d="0.05" style="--a:16;--s:7;--y:18"><div class="m"><img src="img/points-b.jpg" alt="The same figure in finer points" loading="lazy" width="462" height="522"></div><figcaption>Finer, looser points</figcaption></figure>
+</div>
+<div class="r">
+<figure data-d="-0.07" style="--a:7;--s:11;--y:0"><div class="m"><img src="img/points-c.jpg" alt="Vertical layers of points" loading="lazy" width="616" height="387"></div><figcaption>The layers of points pulled apart</figcaption></figure>
+</div>
+</section>
+
+
+<style>
+#about{min-height:100svh;padding-bottom:26px;display:flex;flex-direction:column;justify-content:space-between;gap:clamp(90px,12vw,200px)}#about p{font-size:clamp(24px,3.5vw,58px);line-height:1.16;letter-spacing:-.035em;max-width:27em}#about a{font-size:clamp(20px,5.7vw,100px);letter-spacing:-.05em;line-height:1.1;align-self:flex-start;white-space:nowrap}
+@media(hover:none) and (min-width:701px){#work a{font-size:min(7vw,8.4svh);padding:.05em 0}}
+@media(max-width:900px) and (min-width:701px){#top p{left:36%}}
+@media(max-height:480px){#top{min-height:0}#top h1{line-height:.8}#work a{font-size:min(5vw,8.4svh);padding:.03em 0}#work{padding-top:58px;padding-bottom:16px}.states{width:min(92vw,74svh)}.stick p{width:min(92vw,74svh)}}
+@media(max-width:380px){h2{font-size:13.4vw}#bar span{gap:16px}}
+</style>
+<section id="about" data-bg="#ffffff" data-ink="#0d0d0d"><p>I am a multidisciplinary designer and artist working with computational creativity and generative design. I like to explore the limits of algorithms: how far they can mimic human experience and thought, and where they fall short. That gap is where I find the human part, and where I like to design. Any part of life can become a design question, and any question can become a piece of art.</p>
+<a class="l" href="mailto:pedroanjinhosilva04@gmail.com">pedroanjinhosilva04@gmail.com</a></section>
+</main>
+
+<script src="lenis.min.js"></script>
+<script src="site.js"></script>
+</body></html>
